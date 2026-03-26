@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mr. Tan's Hardware Shop - Your trusted neighborhood hardware store for tools, paint, and home repair items in Singapore.">
+    <meta property="og:title" content="Mr. Tan's Hardware Shop">
+    <meta property="og:description" content="Your trusted neighborhood hardware store for tools, paint, and home repair items in Singapore.">
+    <title>Mr. Tan's Hardware Shop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        h1, h2, h3 {
+            color: #1a202c;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 16px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 80px 20px;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .hero .tagline {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #25d366;
+            color: #ffffff;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.125rem;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .cta-button i {
+            font-size: 1.5rem;
+        }
+
+        .about {
+            background-color: #f7fafc;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto 16px;
+            text-align: center;
+            font-size: 1.125rem;
+            color: #4a5568;
+        }
+
+        .services {
+            background-color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+            border-color: #2563eb;
+        }
+
+        .service-card h3 {
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+
+        .service-price {
+            color: #059669;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .hours {
+            background-color: #f7fafc;
+        }
+
+        .hours-table {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 28px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-row:nth-child(even) {
+            background-color: #f7fafc;
+        }
+
+        .day {
+            font-weight: 600;
+            color: #1a202c;
+            font-size: 1.125rem;
+        }
+
+        .time {
+            color: #059669;
+            font-size: 1.125rem;
+        }
+
+        .closed {
+            color: #dc2626;
+        }
+
+        .location {
+            background-color: #ffffff;
+        }
+
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .address {
+            text-align: center;
+            font-size: 1.25rem;
+            margin-bottom: 32px;
+            color: #4a5568;
+        }
+
+        .address i {
+            color: #2563eb;
+            margin-right: 8px;
+        }
+
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact {
+            background-color: #f7fafc;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            margin-bottom: 24px;
+        }
+
+        .contact-item i {
+            color: #2563eb;
+            margin-right: 12px;
+            font-size: 1.25rem;
+        }
+
+        .contact-item a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #1a202c;
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 20px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            section {
+                padding: 80px 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Mr. Tan's Hardware Shop</h1>
+            <p class="tagline">Your trusted neighborhood hardware store for all your home repair needs</p>
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-phone"></i>
+                Get in Touch
+            </a>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>Welcome to Mr. Tan's Hardware Shop, your reliable neighborhood hardware store serving the local community with quality tools, paint, and home repair essentials. We take pride in helping our customers find exactly what they need for their projects, big or small.</p>
+            <p>With years of experience and a commitment to excellent service, we're here to make your home improvement journey easier and more affordable.</p>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2>Our Products & Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Tools</h3>
+                    <p class="service-price">from S$5</p>
+                </div>
+                <div class="service-card">
+                    <h3>Paint</h3>
+                    <p class="service-price">from S$5</p>
+                </div>
+                <div class="service-card">
+                    <h3>Home repair items</h3>
+                    <p class="service-price">from S$5</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hours">
+        <div class="container">
+            <h2>Opening Hours</h2>
+            <div class="hours-table">
+                <div class="hours-row">
+                    <span class="day">Monday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Tuesday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Wednesday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Thursday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Friday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Saturday</span>
+                    <span class="time">09:00 - 18:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="day">Sunday</span>
+                    <span class="time closed">Closed</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="container">
+            <h2>Visit Us</h2>
+            <div class="location-content">
+                <p class="address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    215 01-45 Singapore
+                </p>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=215+01-45+Singapore&zoom=16" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <p style="font-size: 1.125rem; color: #4a5568; margin-bottom: 32px;">Have questions or need assistance? We're here to help!</p>
+                <div class="contact-item">
+                    <p><i class="fas fa-map-marker-alt"></i> 215 01-45 Singapore</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mr. Tan's Hardware Shop. All rights reserved. Proudly listed on ShopFront SG.</p>
+        </div>
+    </footer>
+</body>
+</html>
